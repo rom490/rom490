@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="reference.css">
 </head>
 <body>
 
@@ -21,12 +22,9 @@
 <nav class="floating-nav" id="floatingNav" aria-label="Primary">
   <a href="#hero" class="nav-mark">AIO</a>
   <ul class="nav-links">
+    <li><a href="#projects" data-nav>Work</a></li>
     <li><a href="#about" data-nav>About</a></li>
-    <li><a href="#education" data-nav>Education</a></li>
     <li><a href="#skills" data-nav>Skills</a></li>
-    <li><a href="#journey" data-nav>Journey</a></li>
-    <li><a href="#projects" data-nav>Projects</a></li>
-    <li><a href="#certifications" data-nav>Certifications</a></li>
     <li><a href="#contact" data-nav>Contact</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="floatingNav" aria-label="Toggle navigation menu">
@@ -38,20 +36,20 @@
 
   <!-- HERO -->
 <section class="rom-stage" id="hero" aria-labelledby="rom-title">
+  <div class="rom-portrait" aria-hidden="true"><img src="assets/om-portrait.webp" alt="" fetchpriority="high"></div>
   <div class="rom-stage-grid" aria-hidden="true"></div>
-  <div class="rom-sculpture" aria-hidden="true"><img src="assets/studio-sculpture.svg" alt="" fetchpriority="high"></div>
+  <div class="rom-sculpture" aria-hidden="true"><img src="assets/studio-sculpture.svg" alt=""></div>
   <div class="rom-stage-inner">
-    <div class="rom-kicker"><span class="rom-signal"></span> AIO / Creative portfolio</div>
-    <h1 id="rom-title">Om<br>Raval<span>.</span></h1>
-    <p class="rom-tagline">Visual storytelling meets technology.</p>
-    <p class="rom-intro">BCA student and creative designer exploring video editing, digital design and practical technology.</p>
+    <div class="rom-kicker"><span class="rom-signal"></span> AIO / Independent creative portfolio</div>
+    <h1 id="rom-title"><span>Creative visuals</span><span>by Om Raval<span class="rom-period">.</span></span></h1>
+    <p class="rom-intro">Video editing, graphic design and digital storytelling.</p>
     <div class="rom-actions">
-      <a class="rom-button" href="#projects">Explore showcase <span aria-hidden="true">↗</span></a>
+      <a class="rom-button" href="#projects">Explore work <span aria-hidden="true">↗</span></a>
       <a class="rom-text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
     </div>
   </div>
-  <div class="rom-art-label" aria-hidden="true"><span>FIG. 01</span><span>Digital sculpture</span></div>
-  <div class="rom-stage-foot" aria-hidden="true"><span>AIO / OM RAVAL</span><span>SCROLL TO EXPLORE ↓</span></div>
+  <div class="rom-art-label" aria-hidden="true"><span>AIO</span><span>Portrait / 01</span></div>
+  <div class="rom-stage-foot" aria-hidden="true"><span>OM RAVAL / AIO</span><span>SCROLL TO EXPLORE ↓</span></div>
 </section>
 <div class="rom-disciplines" aria-label="Creative disciplines">
   <span>Video editing</span><b>✳</b><span>Graphic design</span><b>✳</b><span>Motion graphics</span><b>✳</b><span>Digital creativity</span>
@@ -237,5 +235,6 @@
 
 <script src="script.js"></script>
 <script src="motion.js" defer></script>
+<script src="reference-motion.js" defer></script>
 </body>
 </html>

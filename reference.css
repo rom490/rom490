@@ -1,0 +1,97 @@
+/* Portrait-led cinematic studio layout */
+:root {
+  --bg: #0b0d0b; --bg-soft: #141713;
+  --text: #f5f6ef; --muted: #b3b9ad; --muted-dim: #788075;
+  --blue: #a6ff36; --purple: #d779e6;
+  --gradient: linear-gradient(120deg,#a6ff36,#d779e6);
+  --panel-border: rgba(220,255,204,.16);
+}
+.floating-nav {
+  top: 0; left: 0; right: 0; width: 100%; transform: none;
+  border: 0; border-radius: 0; padding: 1rem 4vw;
+  justify-content: space-between; background: linear-gradient(#0a0d0be6,#0a0d0b33);
+  box-shadow: none; backdrop-filter: blur(8px);
+}
+.nav-mark { font: 700 1.65rem/1 var(--font-display); letter-spacing: -.07em; color: var(--text); background: none; }
+.floating-nav .nav-links { gap: clamp(1.3rem,3vw,3rem); }
+.floating-nav .nav-links a { color: var(--text); font-size: .9rem; }
+.floating-nav .nav-links li:last-child a { background: var(--blue); color: #142006; padding: .55rem 1rem; border-radius: 99px; }
+.rom-stage {
+  min-height: 100svh; align-items: flex-end;
+  padding: 7rem 4vw 5.2rem;
+  background: radial-gradient(ellipse at 65% 32%,#384535 0%,#18221b 36%,#0b0d0b 74%);
+}
+.rom-portrait {
+  position: absolute; inset: 0 8% 0 28%; z-index: -2; overflow: hidden;
+  mask-image: linear-gradient(90deg,transparent,#000 14%,#000 84%,transparent);
+}
+.rom-portrait img {
+  width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 32%;
+  transform: translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(1.025);
+  filter: saturate(.88) contrast(1.05);
+}
+.rom-portrait::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg,#0b0d0b 0%,#0b0d0bd9 12%,#0b0d0b35 38%,transparent 65%),
+    linear-gradient(180deg,#0b0d0b55,transparent 24%);
+}
+.rom-stage-grid { z-index: -1; opacity: .14; pointer-events: none; }
+.rom-stage::after { z-index: -1; background: linear-gradient(0deg,#0b0d0b 0%,#0b0d0b88 12%,transparent 46%); }
+.rom-sculpture {
+  top: 18%; left: 1%; right: auto; width: min(22vw,300px);
+  transform: none; opacity: .72; filter: hue-rotate(54deg) saturate(1.2);
+}
+.rom-stage-inner { z-index: 2; margin: 0; max-width: none; }
+.rom-kicker { margin-bottom: .8rem; color: #ddf4d1; }
+.rom-signal { background: var(--blue); box-shadow: 0 0 16px #a6ff3690; }
+.rom-stage h1 {
+  margin: 0 0 .8rem -.045em; text-transform: uppercase;
+  font: 700 clamp(3.2rem,7.5vw,8.2rem)/.88 var(--font-display);
+  letter-spacing: -.075em; max-width: 85%;
+}
+.rom-stage h1 > span { display: block; color: var(--text); }
+.rom-stage h1 .rom-period { color: var(--blue); }
+.rom-intro { margin: .8rem 0 0; color: #d2d8cd; max-width: 43ch; }
+.rom-actions { margin-top: 1.25rem; gap: 1.3rem; }
+.rom-button { background: var(--blue); color: #142006; }
+.rom-button:hover { background: #d1ff8f; }
+.rom-text-link { border-color: #a8b6a4; }
+.rom-art-label { top: 23%; bottom: auto; right: 4vw; color: #d2e3cd; flex-direction: column; gap: .2rem; }
+.rom-art-label span:first-child { color: var(--blue); }
+.rom-stage-foot { bottom: 1rem; left: 4vw; right: 4vw; padding-top: .6rem; }
+.rom-disciplines { background: var(--blue); color: #142006; }
+.rom-disciplines b { color: #426319; }
+.rom-work-meta > span, .eyebrow { color: var(--blue); }
+.rom-work-card { border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .rom-portrait img { animation: portrait-dolly 18s ease-in-out infinite alternate; }
+  @keyframes portrait-dolly {
+    from { transform: translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(1.025); }
+    to { transform: translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(1.075); }
+  }
+}
+@media (max-width: 850px) {
+  .rom-stage { min-height: 100svh; padding: 6rem 5vw 4.5rem; align-items: flex-end; }
+  .rom-portrait { inset: 0 0 0 0; mask-image: none; }
+  .rom-portrait img { object-position: center 25%; }
+  .rom-portrait::after { background: linear-gradient(0deg,#0b0d0b 0%,#0b0d0be8 18%,#0b0d0b40 49%,#0b0d0b33 100%); }
+  .rom-sculpture { width: 26vw; top: 15%; }
+  .rom-stage h1 { font-size: clamp(2.8rem,10vw,5.5rem); max-width: 100%; }
+  .rom-art-label { display: none; }
+  .floating-nav .nav-links.open { background: #111710; }
+}
+@media (max-width: 480px) {
+  .rom-stage h1 { font-size: clamp(2.5rem,10vw,3.4rem); }
+  .rom-stage-foot { font-size: .56rem; }
+  .rom-sculpture { width: 30vw; }
+}
+
+/* Keep the portrait fully in frame and the headline below it. */
+@media (min-width: 851px) {
+  .rom-portrait { inset: 4.5rem 12% 0 31%; mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+  .rom-portrait img { object-fit: contain; object-position: center top; }
+  .rom-stage h1 { font-size: clamp(4rem,6.1vw,7rem); }
+  .rom-stage-inner { padding-bottom: .2rem; }
+  .rom-actions { position: absolute; right: 0; bottom: 0; margin: 0; }
+  .rom-intro { max-width: 36ch; }
+}
