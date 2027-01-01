@@ -4,11 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Om Raval — BCA Student &amp; Creative Designer</title>
-<meta name="description" content="Om Raval — BCA student studying IT and cybersecurity, and a creative designer working under the RM0 brand. Portfolio, learning journey, and certifications.">
+<meta name="description" content="Om Raval — BCA student studying IT and cybersecurity, and a creative designer working under the AIO brand. Portfolio, learning journey, and certifications.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 
@@ -17,7 +18,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="floating-nav" id="floatingNav" aria-label="Primary">
-  <a href="#hero" class="nav-mark">OR</a>
+  <a href="#hero" class="nav-mark">AIO</a>
   <ul class="nav-links">
     <li><a href="#about" data-nav>About</a></li>
     <li><a href="#education" data-nav>Education</a></li>
@@ -35,23 +36,27 @@
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero" id="hero">
-    <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
-    <div class="hero-inner">
-      <p class="terminal-line" id="terminalLine" aria-hidden="true"></p>
-      <h1 class="hero-name">Om Raval</h1>
-      <p class="hero-role">BCA Student <span class="dot">·</span> Creative Designer <span class="dot">·</span> Tech Enthusiast</p>
-      <p class="hero-desc">I'm a BCA student passionate about technology, creativity, and continuous learning. I enjoy designing with Canva, editing videos, exploring AI tools, and expanding my knowledge in networking, hardware, Microsoft 365, and programming. My goal is to build practical skills and create impactful digital solutions.</p>
-      <div class="hero-stats" id="heroStats"></div>
-      <div class="hero-actions">
-        <a href="#about" class="btn btn-primary">About Me</a>
-        <a href="#contact" class="btn btn-ghost">Contact Me</a>
-      </div>
+<section class="rom-stage" id="hero" aria-labelledby="rom-title">
+  <div class="rom-stage-grid" aria-hidden="true"></div>
+  <div class="rom-sculpture" aria-hidden="true"><img src="assets/studio-sculpture.svg" alt="" fetchpriority="high"></div>
+  <div class="rom-stage-inner">
+    <div class="rom-kicker"><span class="rom-signal"></span> AIO / Creative portfolio</div>
+    <h1 id="rom-title">Om<br>Raval<span>.</span></h1>
+    <p class="rom-tagline">Visual storytelling meets technology.</p>
+    <p class="rom-intro">BCA student and creative designer exploring video editing, digital design and practical technology.</p>
+    <div class="rom-actions">
+      <a class="rom-button" href="#projects">Explore showcase <span aria-hidden="true">↗</span></a>
+      <a class="rom-text-link" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span></div>
-  </section>
+  </div>
+  <div class="rom-art-label" aria-hidden="true"><span>FIG. 01</span><span>Digital sculpture</span></div>
+  <div class="rom-stage-foot" aria-hidden="true"><span>AIO / OM RAVAL</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+<div class="rom-disciplines" aria-label="Creative disciplines">
+  <span>Video editing</span><b>✳</b><span>Graphic design</span><b>✳</b><span>Motion graphics</span><b>✳</b><span>Digital creativity</span>
+</div>
 
-  <!-- ABOUT -->
+<!-- ABOUT -->
   <section class="section" id="about">
     <div class="section-head">
       <span class="section-num" aria-hidden="true">01</span>
@@ -61,7 +66,7 @@
     <div class="about-grid">
       <p class="about-text">
         I'm currently pursuing a Bachelor of Computer Applications, focused on IT and cybersecurity. Alongside coursework,
-        I run a personal creative brand — <strong>RM0</strong> — where I practice video editing, poster and thumbnail design,
+        I run a personal creative brand — <strong>AIO</strong> — where I practice video editing, poster and thumbnail design,
         and presentation design. I spend a lot of time in AI tools too: not just using them, but figuring out how to prompt,
         research, and get real work done with them faster.
       </p>
@@ -127,17 +132,29 @@
   </section>
 
   <!-- PROJECTS -->
-  <section class="section" id="projects">
-    <div class="section-head">
-      <span class="section-num" aria-hidden="true">05</span>
-      <p class="eyebrow">Projects</p>
-      <h2 class="section-title">Practice Projects &amp; Learning</h2>
-    </div>
-    <div class="projects-grid" id="projectsGrid"></div>
-    <p class="empty-note">Projects will be added here as I continue learning and building.</p>
-  </section>
+<section class="section rom-showcase" id="projects">
+  <div class="section-head">
+    <p class="eyebrow">05 / Creative showcase</p>
+    <h2 class="section-title">Areas of practice</h2>
+  </div>
+  <div class="rom-showcase-grid">
+    <article class="rom-work-card">
+      <div class="rom-work-art rom-film" aria-hidden="true"><div class="rom-film-frame"><span>▶</span></div></div>
+      <div class="rom-work-meta"><span>01 / Editing</span><h3>Video editing</h3><p>Reels, short-form edits and visual storytelling.</p></div>
+    </article>
+    <article class="rom-work-card">
+      <div class="rom-work-art rom-graphic" aria-hidden="true"><div class="rom-graphic-shape"></div></div>
+      <div class="rom-work-meta"><span>02 / Design</span><h3>Graphic design</h3><p>Posters, thumbnails and presentation design.</p></div>
+    </article>
+    <article class="rom-work-card">
+      <div class="rom-work-art rom-motion" aria-hidden="true"><div class="rom-motion-type">Aa</div></div>
+      <div class="rom-work-meta"><span>03 / Motion</span><h3>Motion studies</h3><p>Exploring animated typography and digital visuals.</p></div>
+    </article>
+  </div>
+  <p class="rom-showcase-note">Individual projects will be added as they are ready.</p>
+</section>
 
-  <!-- CERTIFICATIONS -->
+<!-- CERTIFICATIONS -->
   <section class="section" id="certifications">
     <div class="section-head">
       <span class="section-num" aria-hidden="true">06</span>

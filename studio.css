@@ -1,0 +1,111 @@
+/* Cinematic studio presentation */
+:root {
+  --bg: #0d0b0a;
+  --bg-soft: #17120f;
+  --panel: rgba(255, 235, 214, .045);
+  --panel-border: rgba(255, 235, 214, .14);
+  --panel-border-hover: rgba(255, 235, 214, .3);
+  --text: #f6eee5;
+  --muted: #b6aaa0;
+  --muted-dim: #81746c;
+  --blue: #ff7547;
+  --purple: #e99d6e;
+  --gradient: linear-gradient(120deg, #ff7547, #f0ae78);
+}
+body::before, .glow-cursor { display: none; }
+.floating-nav {
+  background: rgba(18, 14, 12, .83);
+  border-color: rgba(255, 230, 205, .18);
+}
+.nav-mark { font-size: 19px; }
+.rom-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; display: flex; align-items: center;
+  padding: 7.5rem max(6vw, calc((100vw - 1440px) / 2)) 6rem;
+  background: radial-gradient(ellipse at 76% 46%, #462719 0%, #21140e 30%, #0d0b0a 67%);
+}
+.rom-stage-grid {
+  position: absolute; inset: 0; z-index: -2; opacity: .25;
+  background-image: linear-gradient(rgba(235,188,153,.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(235,188,153,.13) 1px, transparent 1px);
+  background-size: 74px 74px;
+  mask-image: radial-gradient(ellipse at 72% 50%, black, transparent 74%);
+}
+.rom-sculpture {
+  position: absolute; z-index: -1; width: min(66vw, 980px); right: -1.5%;
+  top: 50%; transform: translateY(-50%); pointer-events: none;
+}
+.rom-sculpture img { width: 100%; height: auto; }
+.rom-stage-inner { position: relative; width: min(100%, 1440px); margin: 0 auto; }
+.rom-kicker, .rom-art-label, .rom-stage-foot, .rom-work-meta > span {
+  font: 500 .72rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+}
+.rom-kicker { color: #d7c1b0; display: flex; align-items: center; gap: .75rem; margin-bottom: 1.8rem; }
+.rom-signal { width: .55rem; height: .55rem; border-radius: 50%; background: var(--blue); box-shadow: 0 0 18px #ff7547aa; }
+.rom-stage h1 {
+  margin: 0 0 1.6rem -.065em; font: 700 clamp(5.8rem, 12vw, 13rem)/.82 var(--font-display);
+  letter-spacing: -.085em; color: var(--text);
+}
+.rom-stage h1 span { color: var(--blue); }
+.rom-tagline { font-size: clamp(1.45rem, 2.4vw, 2.5rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.2; }
+.rom-intro { color: var(--muted); max-width: 39ch; font-size: clamp(1rem, 1.3vw, 1.18rem); margin: .85rem 0 0; }
+.rom-actions { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }
+.rom-button, .rom-text-link { display: inline-flex; align-items: center; gap: 1.2rem; font-weight: 600; font-size: .95rem; }
+.rom-button { color: #1d1009; background: var(--blue); padding: .95rem 1.4rem; border-radius: 99px; transition: background .2s, transform .2s; }
+.rom-button:hover { background: #ff9a76; transform: translateY(-2px); }
+.rom-text-link { color: var(--text); border-bottom: 1px solid #806657; padding: .4rem 0; }
+.rom-text-link:hover { color: var(--blue); }
+.rom-art-label { position: absolute; bottom: 13%; right: 6%; color: #c3a48c; display: flex; gap: 1rem; }
+.rom-art-label span:first-child { color: var(--blue); }
+.rom-stage-foot { position: absolute; bottom: 1.6rem; left: 6%; right: 6%; padding-top: 1rem; border-top: 1px solid var(--panel-border); display: flex; justify-content: space-between; color: var(--muted); }
+.rom-disciplines {
+  display: flex; align-items: center; justify-content: space-evenly; gap: 1.5rem; flex-wrap: wrap;
+  padding: 1.15rem 5%; background: #f2e3d2; color: #241812;
+  font: 600 clamp(.8rem, 1.3vw, 1rem)/1.3 var(--font-display); text-transform: uppercase; letter-spacing: .07em;
+}
+.rom-disciplines b { color: #b74c2b; font-size: 1.3em; }
+.rom-showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.rom-work-card { border: 1px solid var(--panel-border); border-radius: 14px; overflow: hidden; background: var(--panel); }
+.rom-work-art { aspect-ratio: 1.35; position: relative; overflow: hidden; display: grid; place-items: center; }
+.rom-film { background: radial-gradient(ellipse at 30% 20%, #ef8751, #6a2921 43%, #25151a 80%); }
+.rom-film-frame {
+  width: 65%; aspect-ratio: 1.5; border: 3px solid #f9c1a5; border-radius: 8px;
+  background: linear-gradient(150deg, #ffac64, #933827 48%, #2d1930);
+  box-shadow: 0 22px 45px #170908aa, inset 0 0 0 8px #321813;
+  transform: rotate(-9deg); display: grid; place-items: center;
+}
+.rom-film-frame span { display: grid; place-items: center; width: 3rem; height: 3rem; padding-left: .18rem; border: 1px solid #fce0cc; border-radius: 50%; color: #fff3e8; }
+.rom-graphic { background: radial-gradient(ellipse at 70% 25%, #ffb976, #b14c38 42%, #40242e 84%); }
+.rom-graphic-shape {
+  width: 52%; aspect-ratio: 1; border-radius: 33% 62% 40% 65%;
+  transform: rotate(32deg); background: conic-gradient(from 30deg, #ffcd94, #ad4630, #54242b, #fb9b57, #fff0bc, #ff9b5c);
+  box-shadow: inset -14px -18px 30px #481c26aa, 16px 22px 40px #3d16247a;
+}
+.rom-motion { background: radial-gradient(ellipse at 40% 30%, #866284, #402b47 50%, #201724); }
+.rom-motion-type { font: italic 700 clamp(5rem, 9vw, 10rem)/1 Georgia, serif; color: #f4d6b9; text-shadow: 3px 3px #b36d65, 6px 6px #814b57, 10px 12px 20px #211221; transform: rotate(-8deg); }
+.rom-work-meta { padding: 1.35rem; }
+.rom-work-meta > span { color: var(--blue); }
+.rom-work-meta h3 { font: 600 1.5rem/1.2 var(--font-display); margin: .6rem 0; }
+.rom-work-meta p, .rom-showcase-note { color: var(--muted); }
+.rom-showcase-note { margin-top: 1.2rem; font-size: .9rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .rom-sculpture img { animation: sculpture-drift 16s ease-in-out infinite alternate; }
+  .rom-stage-inner { animation: studio-arrive .8s ease-out both; }
+  @keyframes sculpture-drift { from { transform: rotate(-2deg) scale(1); } to { transform: rotate(2deg) scale(1.035); } }
+  @keyframes studio-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 850px) {
+  .rom-stage { align-items: flex-end; min-height: 100svh; padding: 24rem 6% 5.5rem; }
+  .rom-sculpture { width: min(100vw, 540px); top: 1.5rem; right: -5%; transform: none; }
+  .rom-stage h1 { font-size: clamp(5.2rem, 18vw, 9rem); }
+  .rom-stage h1 br { display: none; }
+  .rom-art-label { top: 19rem; bottom: auto; font-size: .6rem; }
+  .rom-showcase-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .rom-stage { padding-top: 20rem; }
+  .rom-sculpture { top: 2rem; }
+  .rom-art-label { top: 17rem; }
+  .rom-stage-foot { font-size: .58rem; }
+  .rom-disciplines { gap: .7rem; }
+}

@@ -453,11 +453,7 @@ function initContactForm() {
 document.addEventListener('DOMContentLoaded', () => {
   renderSkills();
   renderJourney();
-  renderProjects();
   renderCertifications();
-  renderHeroStats();
-  typeTerminal();
-  initNetworkCanvas();
   initScrollReveal();
   initNav();
   initBackToTop();
