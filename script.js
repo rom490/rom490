@@ -45,29 +45,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -45% 0px' });
 $$('section[id]').forEach(s => spy.observe(s));
 
-// moving dot field behind the hero (own shader-like pattern on a 2D canvas)
-const canvas = $('#field'), ctx = canvas.getContext('2d');
-let w, h, visible = true, px = -999, py = -999, last = 0;
-function size() { w = canvas.width = canvas.clientWidth; h = canvas.height = canvas.clientHeight; draw(0); }
-function draw(t) {
-  ctx.clearRect(0, 0, w, h);
-  const gap = w < 600 ? 8 : 10, s = t / 2600;
-  for (let y = 0; y < h; y += gap) for (let x = 0; x < w; x += gap) {
-    const v = Math.sin(x / 85 + s) + Math.sin(y / 70 - s * 1.3) + Math.sin((x + y) / 120 + s * .7);
-    const near = Math.max(0, 1 - Math.hypot(x - px, y - py) / 140);
-    if (v < .35 && !near) continue;
-    ctx.fillStyle = near ? `rgba(247,242,232,${near})` : `rgba(247,242,232,${Math.min(.24, (v - .35) / 6)})`;
-    ctx.fillRect(x, y, gap / 2.4, gap / 2.4);
-  }
-}
-new ResizeObserver(size).observe(canvas);
-if (!calm) {
-  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(canvas);
-  canvas.parentElement.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
-  requestAnimationFrame(function tick(t) { if (visible && t - last > 50) { draw(t); last = t; } requestAnimationFrame(tick); });
-}
-
-// loader, pixel wipe and scroll reveals. Everything stays readable without GSAP.
+// scroll reveals. Everything stays readable without GSAP.
 if (!calm && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -89,17 +67,14 @@ if (!calm && window.gsap && window.ScrollTrigger) {
     ScrollTrigger.refresh();
   };
 
-  const loader = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'loader', className: 'mono' }));
-  loader.setAttribute('aria-hidden', 'true');
-  const count = { n: 0 };
-  gsap.to(count, { n: 100, duration: 1.3, ease: 'power1.inOut', onUpdate: () => loader.textContent = Math.round(count.n) + '%', onComplete: () => {
-    const cols = 8, cell = innerWidth / cols, rows = Math.ceil(innerHeight / cell);
-    const grid = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'pixels' }));
-    grid.setAttribute('aria-hidden', 'true');
-    grid.style.cssText = `grid-template-columns:repeat(${cols},1fr);grid-auto-rows:${cell + 1}px`;
-    grid.innerHTML = '<i></i>'.repeat(cols * rows);
-    loader.remove();
-    reveal();
-    gsap.to(grid.children, { autoAlpha: 0, duration: .05, stagger: { amount: .7, from: 'random' }, onComplete: () => grid.remove() });
-  } });
+  // rows draw their line and settle as they arrive
+  $$('.roles li').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 94%', once: true, onEnter: () => {
+    li.classList.add('in'); li.querySelectorAll('span').forEach(n => scramble(n));
+  } }));
+  // headings and media tear for a moment as they come into view
+  $$('h1,h2,h3,.shot').forEach(el => ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: () => {
+    el.classList.add('glitch'); setTimeout(() => el.classList.remove('glitch'), 600);
+  } }));
+
+  window.intro ? intro(reveal) : reveal();
 }
