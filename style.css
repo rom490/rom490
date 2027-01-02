@@ -22,8 +22,9 @@ section{padding:clamp(72px,10vw,150px) var(--pad);scroll-margin-top:20px}
 .top nav{display:flex;flex-wrap:wrap;gap:clamp(14px,3vw,34px)}
 .top nav a:hover{color:var(--emerald)}
 
-.hero{min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:40px;padding-bottom:clamp(40px,7vw,90px)}
-.hero h1{font-size:clamp(2.7rem,10.5vw,10rem)}
+.hero{min-height:calc(100svh - 80px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:40px;padding-bottom:clamp(40px,7vw,90px)}
+.hero h1{font-size:clamp(2.7rem,7.4vw,7.6rem)}
+.portrait img{width:100%;height:auto;aspect-ratio:4/5.4;object-fit:cover;object-position:50% 55%;border-radius:999px 999px 0 0}
 .line{display:block;overflow:hidden;padding-bottom:.08em}
 .line>span{display:block}
 .line:last-child{color:var(--emerald)}
@@ -69,5 +70,7 @@ dialog button{margin-top:0}
 @media (max-width:760px){
   .project,.certs ul,.skills>div{grid-template-columns:1fr}
   .skills>div{gap:4px}
+  .hero{grid-template-columns:minmax(0,1fr);align-content:end}
+  .portrait{order:-1;width:min(70%,260px)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

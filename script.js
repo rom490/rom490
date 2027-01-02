@@ -22,6 +22,7 @@ if (window.gsap && window.ScrollTrigger) {
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.timeline({ defaults: { ease: 'power4.out' } })
       .from('.line > span', { yPercent: 110, duration: 1.1, stagger: 0.12 })
+      .from('.portrait', { autoAlpha: 0, y: 40, duration: 0.9 }, 0.2)
       .from('.intro', { autoAlpha: 0, duration: 0.6 }, '-=0.5');
     gsap.fromTo('.poster p', { yPercent: 25 }, {
       yPercent: -25, ease: 'none',
